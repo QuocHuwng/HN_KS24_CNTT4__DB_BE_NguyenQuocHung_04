@@ -29,4 +29,8 @@ public class MovieController {
     public List<MovieResponse> list(@RequestParam(required = false) String genre) {
         return movieService.list(genre);
     }
+
+    @GetMapping("/{id}/showtimes")
+    public List<ShowtimeResponse> listShowtimes(@PathVariable Long id) {
+        return movieService.listShowtimes(id);
 }
