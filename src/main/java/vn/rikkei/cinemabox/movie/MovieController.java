@@ -6,6 +6,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+import vn.rikkei.cinemabox.showtime.ShowtimeResponse;
 
 /** API mẫu. Làm các endpoint khác theo đúng cách tổ chức này: controller -> service -> repository, trả DTO. */
 @RestController
@@ -30,7 +31,9 @@ public class MovieController {
         return movieService.list(genre);
     }
 
+    /** GET /api/movies/{id}/showtimes */
     @GetMapping("/{id}/showtimes")
     public List<ShowtimeResponse> listShowtimes(@PathVariable Long id) {
         return movieService.listShowtimes(id);
+    }
 }
